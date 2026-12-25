@@ -1,0 +1,194 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OneCursor — One Mouse Controls Every PC on Your Desk</title>
+  <meta name="description" content="Download OneCursor for Windows: seamlessly move one cursor across multiple Windows PCs over your local network, pair Mobile Trackpad mode, or steer hands-free with built-in Hand Gesture Control." />
+  <link rel="icon" type="image/png" href="assets/OneCursorLogo.png" />
+  <style>
+    :root {
+      --bg: #071915;
+      --bg-alt: #0b231e;
+      --card: rgba(14, 42, 36, 0.78);
+      --border: rgba(45, 212, 191, 0.22);
+      --text: #ecfeff;
+      --muted: #99d5cd;
+      --teal: #14b8a6;
+      --teal-strong: #0d9488;
+      --blue: #0284c7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 18% 12%, #0f3a31 0%, var(--bg) 55%), linear-gradient(135deg, #061310, #0c2620);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: #5eead4; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px; padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img { width: 52px; height: 52px; border-radius: 12px; }
+    .brand h1 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; }
+    .brand span { display: block; font-size: 0.88rem; color: var(--muted); }
+    nav { display: flex; gap: 18px; font-size: 0.94rem; }
+    .hero {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px;
+      align-items: center; padding: 48px 0 40px;
+    }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(20, 184, 166, 0.14); border: 1px solid var(--border);
+      color: #5eead4; padding: 6px 14px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 600; margin-bottom: 18px;
+    }
+    .hero h2 { font-size: 2.5rem; line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 16px; }
+    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 26px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .btn-download {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      background: linear-gradient(135deg, var(--teal), var(--blue));
+      color: #ffffff; font-weight: 700; font-size: 1rem;
+      padding: 15px 28px; border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(13, 148, 136, 0.35);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-download:hover { transform: translateY(-2px); filter: brightness(1.08); text-decoration: none; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; padding: 14px 22px;
+      border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-weight: 600;
+    }
+    .meta-note { margin-top: 14px; font-size: 0.84rem; color: var(--muted); }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px; backdrop-filter: blur(14px);
+    }
+    .hero-shot img {
+      width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45); display: block;
+    }
+    .hero-shot figcaption { font-size: 0.84rem; color: var(--muted); margin-top: 10px; text-align: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 28px 0 40px; }
+    @media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr; } }
+    .grid-3 h3 { font-size: 1.08rem; margin-bottom: 8px; color: #ffffff; }
+    .grid-3 p { font-size: 0.92rem; color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 36px; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card h3 { font-size: 1.15rem; margin-bottom: 12px; }
+    ul, ol { padding-left: 20px; color: var(--muted); }
+    li { margin-bottom: 8px; }
+    code.sha {
+      display: block; word-break: break-all; background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 8px;
+      padding: 10px 12px; font-family: Consolas, monospace; font-size: 0.84rem;
+      color: #a7f3d0; margin-top: 8px;
+    }
+    footer {
+      border-top: 1px solid var(--border); padding-top: 24px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      color: var(--muted); font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="assets/OneCursorLogo.png" alt="OneCursor logo" />
+        <div>
+          <h1>OneCursor</h1>
+          <span>One mouse controls every PC on your desk.</span>
+        </div>
+      </div>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#install">Install Guide</a>
+        <a href="#changelog">Release Notes</a>
+        <a href="https://github.com/MICHITI/OneCursor-Releases/releases/tag/v1.18.0" target="_blank" rel="noopener">GitHub Releases</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="badge">v1.18.0 • Released December 25, 2026 • Windows x64</div>
+        <h2>Seamless Multi-PC Control &amp; Hand Gesture Steering</h2>
+        <p>
+          Move one mouse effortlessly across up to 10 Windows PCs over your local network,
+          share keyboard &amp; clipboard across screen edges, pair Mobile Trackpad mode, or enable
+          hands-free Hand Gesture Control from a webcam.
+        </p>
+        <div class="cta-row">
+          <a class="btn-download" href="https://github.com/MICHITI/OneCursor-Releases/releases/download/v1.18.0/OneCursor-Setup.exe">
+            DOWNLOAD FOR WINDOWS
+          </a>
+          <a class="btn-secondary" href="https://github.com/MICHITI/OneCursor-Releases/releases/tag/v1.18.0" target="_blank" rel="noopener">
+            View Release v1.18.0
+          </a>
+        </div>
+        <p class="meta-note">
+          Installer: <strong>OneCursor-Setup.exe</strong> (232.5 MB / 243,789,305 bytes) • Self-contained .NET 8 x64 • Installs to Program Files\OneCursor
+        </p>
+      </div>
+      <figure class="card hero-shot">
+        <img src="assets/gesture-control.png" alt="OneCursor Control tab showing Hand Gesture Control and Mobile Trackpad Mode" />
+        <figcaption>OneCursor v1.18.0 Control Tab — Hand Gesture Control &amp; Mobile Trackpad Mode</figcaption>
+      </figure>
+    </section>
+
+    <section id="features" class="grid-3">
+      <div class="card">
+        <h3>Hand Gesture Control</h3>
+        <p>Built-in ONNX MediaPipe palm detection &amp; 21-landmark hand tracking (Default OFF). Point index to move, pinch thumb+index to left-click/drag, hold open palm ~1s to right-click.</p>
+      </div>
+      <div class="card">
+        <h3>Background System Tray</h3>
+        <p>Starts quietly in the Windows system tray with zero taskbar clutter, single-instance wake-up, Close/Minimize-to-tray, and explicit Exit from the tray menu.</p>
+      </div>
+      <div class="card">
+        <h3>Multi-PC Edge Routing</h3>
+        <p>Snap PCs and multi-monitor layouts edge-to-edge on your desk over trusted LAN connections, with clipboard copy-paste, Mobile Trackpad mode, and per-PC device controls.</p>
+      </div>
+    </section>
+
+    <section id="install" class="grid-2">
+      <div class="card">
+        <h3>Quick Install &amp; Checksum</h3>
+        <ol>
+          <li>Click <strong>DOWNLOAD FOR WINDOWS</strong> above to download <code>OneCursor-Setup.exe</code>.</li>
+          <li>Optionally verify the installer SHA-256 hash matches below.</li>
+          <li>Run <code>OneCursor-Setup.exe</code> and approve the Windows UAC prompt to install into <code>Program Files\OneCursor</code>.</li>
+          <li>OneCursor launches straight into the system tray — click the tray icon (or open from Start Menu) anytime to open the UI.</li>
+        </ol>
+        <p style="margin-top: 12px; font-size: 0.88rem; color: var(--muted);">Installer SHA-256:</p>
+        <code class="sha">14ba68a6de3bd9ac0e033d5f9a1189a7ba2a530b9c6941749656156b4497e0d7</code>
+      </div>
+
+      <div id="changelog" class="card">
+        <h3>What's New in v1.18.0 &amp; Requirements</h3>
+        <ul>
+          <li><strong>Hand Gesture Cursor Control (v1.18.0):</strong> Select-once persistent default camera (PC webcam or connected tablet camera), live landmark preview, sensitivity &amp; smoothing sliders, automatic button release on stop or tracking loss.</li>
+          <li><strong>Universal Tray Mode:</strong> Starts directly in system tray without taskbar flash; preserves saved settings and themes across upgrades.</li>
+          <li><strong>System Requirements:</strong> Windows 10 or Windows 11 (64-bit / x64), local Wi-Fi/LAN for multi-PC pairing, optional webcam for Hand Gesture Control.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <span>Created by <strong>Simanchala Patra</strong> • Made in India</span>
+      <span>
+        <a href="https://github.com/MICHITI" target="_blank" rel="noopener">GitHub: MICHITI</a> •
+        <a href="https://github.com/MICHITI/OneCursor-Releases" target="_blank" rel="noopener">Releases Archive</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>
