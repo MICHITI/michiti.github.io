@@ -121,7 +121,7 @@ h1 {
 
 .btn-download {
   display: inline-block;
-  background: linear-gradient(135deg, var(--green) 0%, var(--blue-bright) 100%);
+  background: linear-gradient(135deg, #0A7B3A 0%, #0052B4 100%);
   color: #fff;
   text-decoration: none;
   font-weight: 800;
